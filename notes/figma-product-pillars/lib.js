@@ -1,0 +1,27 @@
+// Core Product Pillar mockups (/pricing, /how-it-works): shared Figma Plugin API helpers.
+// Self-contained (no figma.createAutoLayout, no components), so it runs from Claude in
+// Chrome's javascript_tool or Scripter. assemble.js joins lib.js + bands.js + a data file.
+const C={bone:'FAFAF7',panel:'FFFFFF',ink:'0F0F0E',soft:'5C5C58',line:'E5E2DA',ember:'D8512A',emberT:'B8401C',emberS:'F0A98A',tint:'F3F1EA'};
+const rgb=h=>{h=C[h]||h;return{r:parseInt(h.slice(0,2),16)/255,g:parseInt(h.slice(2,4),16)/255,b:parseInt(h.slice(4,6),16)/255}};
+const P=h=>[{type:'SOLID',color:rgb(h)}];
+const FONTS={serif:{family:'Newsreader',style:'Regular'},serifI:{family:'Newsreader',style:'Italic'},sans:{family:'Inter',style:'Regular'},sansM:{family:'Inter',style:'Medium'},sansB:{family:'Inter',style:'Semi Bold'},mono:{family:'JetBrains Mono',style:'Medium'},monoB:{family:'JetBrains Mono',style:'Bold'}};
+await Promise.all(Object.values(FONTS).map(f=>figma.loadFontAsync(f)));
+const __y=()=>typeof setTimeout==='function'?new Promise(r=>setTimeout(r,60)):Promise.resolve();
+// Text. Markup: *italic ember serif span*, [[underlined link]].
+function tx(parent,str,o={}){const t=figma.createText();const base=FONTS[o.f||'sans'];t.fontName=base;let s=String(str);const spans=[];let out='',i=0,m;const re=/\*(.+?)\*|\[\[(.+?)\]\]/g;while((m=re.exec(s))){out+=s.slice(i,m.index);const txt=m[1]||m[2];spans.push([out.length,out.length+txt.length,m[1]?'em':'link']);out+=txt;i=m.index+m[0].length;}out+=s.slice(i);if(o.upper)out=out.toUpperCase();t.characters=out;t.fontSize=o.size||16;t.fills=P(o.c||'ink');t.lineHeight={unit:'PERCENT',value:(o.lh||1.5)*100};if(o.ls)t.letterSpacing={unit:'PERCENT',value:o.ls*100};for(const [a,b,k] of spans){if(k==='em'){t.setRangeFontName(a,b,FONTS.serifI);t.setRangeFills(a,b,P(o.emC||'ember'));}else t.setRangeTextDecoration(a,b,'UNDERLINE');}if(o.align)t.textAlignHorizontal=o.align;parent.appendChild(t);if(o.w==='fill'){t.layoutSizingHorizontal='FILL';t.textAutoResize='HEIGHT';}else if(typeof o.w==='number'){t.resize(o.w,Math.max(1,t.height));t.textAutoResize='HEIGHT';}if(o.name)t.name=o.name;return t;}
+// Auto-layout frame. dir 'H' | 'V'.
+function al(parent,dir,o={}){const f=figma.createFrame();f.layoutMode=dir==='H'?'HORIZONTAL':'VERTICAL';f.primaryAxisSizingMode='AUTO';f.counterAxisSizingMode='AUTO';f.name=o.name||'Frame';f.fills=o.bg?P(o.bg):[];f.clipsContent=false;if(o.gap!=null)f.itemSpacing=o.gap;if(o.pad!=null){const p=Array.isArray(o.pad)?o.pad:[o.pad,o.pad,o.pad,o.pad];[f.paddingTop,f.paddingRight,f.paddingBottom,f.paddingLeft]=p;}if(parent)parent.appendChild(f);if(o.w==='fill')f.layoutSizingHorizontal='FILL';else if(typeof o.w==='number'){f.resize(o.w,Math.max(1,f.height));if(parent&&parent.layoutMode&&parent.layoutMode!=='NONE')f.layoutSizingHorizontal='FIXED';f.layoutSizingVertical='HUG';}if(o.grow){f.layoutGrow=1;f.layoutSizingHorizontal='FILL';}if(o.stroke){f.strokes=P(o.stroke);f.strokeWeight=o.sw||1;f.strokeAlign='INSIDE';}if(o.align)f.counterAxisAlignItems=o.align;if(o.justify)f.primaryAxisAlignItems=o.justify;return f;}
+const side=(f,c,t,r,b,l)=>{f.strokes=P(c);f.strokeAlign='INSIDE';f.strokeTopWeight=t;f.strokeRightWeight=r;f.strokeBottomWeight=b;f.strokeLeftWeight=l;};
+// Row that stacks on mobile.
+const row=(p,S,o={})=>al(p,S.mob?'V':'H',Object.assign({w:'fill',gap:S.mob?(o.mgap||16):(o.gap||24)},o.name?{name:o.name}:{}));
+const eyebrow=(p,s,c)=>tx(p,s,{f:'mono',size:10,c:c||'soft',ls:0.18,upper:true,name:'Eyebrow'});
+const h2=(p,S,s,c)=>tx(p,s,{f:'serif',size:S.mob?30:44,lh:1.08,ls:-0.02,w:'fill',c:c||'ink',name:'H2'});
+const lede=(p,S,s,o={})=>tx(p,s,{size:S.mob?16:18,lh:1.55,c:o.c||'soft',w:o.w||'fill',name:'Lede'});
+const cap=(p,s,c)=>tx(p,s,{f:'serifI',size:14,c:c||'soft',w:'fill',name:'Caption'});
+function btn(p,label,kind,onInk){const ink=kind!=='line';const bg=onInk?(ink?'bone':null):(ink?'ink':null);const fg=onInk?(ink?'ink':'bone'):(ink?'bone':'ink');const b=al(p,'H',{name:'Button · '+(ink?'primary':'secondary'),pad:[15,24,15,24],bg,stroke:onInk?'bone':'ink',sw:1.5,align:'CENTER',justify:'CENTER'});tx(b,label,{f:'sansB',size:13,ls:0.14,upper:true,c:fg,lh:1.2});return b;}
+const textLink=(p,s,c)=>tx(p,'[['+s+']] →',{f:'sansM',size:14,c:c||'ink',name:'Text link'});
+function band(pg,S,name,o={}){const b=al(pg,'V',{name,gap:o.gap!=null?o.gap:(S.mob?24:36),pad:[o.pt!=null?o.pt:(S.mob?56:104),S.gx,o.pb!=null?o.pb:(S.mob?56:104),S.gx],bg:o.bg||null,w:'fill'});if(o.top)side(b,'line',1,0,0,0);return b;}
+// Placeholder for a render or photo, with the source spec written on it.
+function ph(p,w,h,kind,desc){const f=al(p,'V',{name:'Media · '+kind,gap:8,pad:20,bg:'tint',stroke:'line',justify:'CENTER',align:'CENTER'});f.primaryAxisSizingMode='FIXED';f.counterAxisSizingMode='FIXED';f.resize(w,h);eyebrow(f,kind,'emberT');tx(f,desc,{size:12,c:'soft',lh:1.45,align:'CENTER',w:Math.min(360,(typeof w==='number'?w:360)-40)});return f;}
+// Two-column ledger rows; last row emphasised.
+function ledger(p,rows,o={}){const l=al(p,'V',{name:'Ledger',w:'fill'});side(l,'ink',1,0,0,0);rows.forEach((r,i)=>{const last=i===rows.length-1&&o.total!==false;const rw=al(l,'H',{name:'Row',pad:[11,0,11,0],w:'fill',justify:'SPACE_BETWEEN',gap:12});side(rw,last?'ink':'line',last?1:0,0,last?0:1,0);tx(rw,r[0],{f:last?'sansB':'sans',size:14,c:last?'ink':'soft',w:'fill'});tx(rw,r[1],{f:last?'monoB':'mono',size:14,c:last?(o.totalC||'ink'):'ink',align:'RIGHT'});});return l;}

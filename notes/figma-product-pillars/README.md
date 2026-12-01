@@ -1,0 +1,32 @@
+# Core Product Pillar mockups (/pricing, /how-it-works), v1
+
+These scripts build the review mockups on page **"Core Product Pillars · v1"** (`173:2`) of the homepage Figma file (`l27WIk0vje0syTYWN2iZee`). They were built 2026-12-01.
+
+| Page | Desktop 1440 | Mobile 375 | Band notes | Source |
+|---|---|---|---|---|
+| /pricing v1 | `173:3` (x 0) | `173:383` | 11, between the frames | Pricing copy doc (Google Doc `1FJi94cRp4WE4VsSqBzixbFostGRy24il2JhkNARlY6Q`), word for word |
+| /how-it-works v1 | `174:2` (x 3000) | `174:473` | 14 | First-draft copy written from the brief on Asana card 1218487645120675 (no copy doc yet) |
+
+The layout follows `pillar-page-structure` Part A2 (hero, core answer, feature blocks, worked example, mid CTA, comparison, objections, questions, learn the practice, close CTA). It's styled like homepage v5: bone and panel bands, Newsreader headings with an italic ember span, mono eyebrows, and ink buttons.
+
+Media slots are labelled placeholders that name their render spec. The ledgers and the kitty card are drawn in Figma as stand-ins for product-view renders.
+
+## Files
+- `lib.js`: helpers (text with `*italic ember*` and `[[link]]` markup, auto-layout frames, buttons, placeholders, ledgers). It doesn't use `figma.createAutoLayout` or components.
+- `bands.js`: one renderer per band type, plus `buildPage` (desktop and mobile from the same data) and `buildAll` (desktop, notes column, mobile, label).
+- `pricing.js`, `how-it-works.js`: page data, with a `note` per band for the notes column.
+- `assemble.js`: `node assemble.js pricing` writes `out/pricing.js`, an async function body.
+
+## How it ran
+Claude in Chrome couldn't script any tab: every call failed with "Cannot access a chrome-extension:// URL of different extension", the same extension conflict as before. So the builds went through the Figma MCP `use_figma`, with each page's script pasted inline. That used 7 MCP calls in total: a session, 2 builds, 3 screenshots and a mobile wrap fix. `use_figma` doesn't support `setPluginData`, so `buildAll` clears an old build by its x range instead.
+
+The How It Works build ran a few renderer changes inline that aren't back in `bands.js` yet: the single ledger with commitment lines in a text-plus-panel split, the hero caption, and `EL.modes` stacking on mobile. Port them before rebuilding from these files.
+
+After the build:
+- The Month C value row on desktop pricing was switched to vertical so its label doesn't wrap.
+- Long text links and eyebrows in both mobile frames now fill and wrap.
+
+## Open
+- **Pricing:** the Doc's Month C processing line and meta description were garbled when the Doc was written (bash `$` expansion). The mockup shows the corrected line, and the Doc still needs the fix.
+- **How It Works:** the copy needs Grant's review in Figma before it becomes a copy doc.
+- **Media:** the hero media choice, then placing the week-board, report-close and persona images.
