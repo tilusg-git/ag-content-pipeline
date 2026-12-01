@@ -94,6 +94,22 @@ The full guide, with tables for what to record and how one month runs start to f
 
 If your group meets monthly, what keeps people from leaving everything until the last few days?
 
+### 2026-12-01 · A good accountability check-in asks the same four questions every time
+**Source:** content/field-notes/how-to-run-accountability-check-ins-that-actually-change-behavior.md · **Flair:** Field notes · **Format:** text
+**Check before scheduling:** The article isn't on accountabilityguild.com until someone copies it into the site repo. This one is a rewrite of a page that is already live, so the /blog/how-to-run-accountability-check-ins-that-actually-change-behavior link loads today but shows the old ~450-word version (titled "Accountability Proof Entries"). Schedule the post only once the link shows the new title, "How to run a good accountability check-in". The 2026-11-23 self-accountability post above cites the same tracking review (Harkin), so space the two apart.
+
+Most check-ins drift. Someone describes a busy week, someone else explains why things slipped, and twenty minutes later nobody can say who is on track. The fix is less about effort than about format:
+
+1. **Use the same short update every time.** What you committed to, what happened, and the evidence. "I committed to three sales calls. I made two. Here is the call log" is a complete update.
+2. **Ask for evidence instead of narration.** A link, a photo, or a number settles what happened in seconds. In [a large review of experiments on tracking progress](https://doi.org/10.1037/bul0000025), the gains were largest when progress was written down and reported to others.
+3. **Treat blockers and excuses differently.** If the same thing would have stopped anyone in the group, it is a blocker: it gets an owner and a deadline. If it was a priority call, it gets a decision: recommit with one change, shrink the goal, or accept the agreed cost.
+4. **End with one commitment anyone could check with a yes or no.** An if-then plan works best: "If it is 7 a.m. on Tuesday, then I write for 30 minutes before I open email."
+5. **Keep a visible scoreboard without turning it into a leaderboard.** Talk about the group's completion rate, and say it out loud when someone keeps a hard commitment.
+
+The full guide, with a copyable four-question script: https://accountabilityguild.com/blog/how-to-run-accountability-check-ins-that-actually-change-behavior?utm_source=reddit&utm_medium=organic&utm_campaign=r_accountability_guild&utm_content=how-to-run-accountability-check-ins-that-actually-change-behavior
+
+What is the one habit in your group's check-ins that keeps them from turning into a status chat?
+
 ## Scheduled / posted
 
 - 2026-10-09 · P2 · It takes a median of 59 to 66 days to form a habit, not 21 (posted)
