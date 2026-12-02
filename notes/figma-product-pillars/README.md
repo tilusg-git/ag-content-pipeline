@@ -5,7 +5,8 @@ These scripts build the review mockups on page **"Core Product Pillars · v1"** 
 | Page | Desktop 1440 | Mobile 375 | Band notes | Source |
 |---|---|---|---|---|
 | /pricing v1 | `173:3` (x 0) | `173:383` | 11, between the frames | Pricing copy doc (Google Doc `1FJi94cRp4WE4VsSqBzixbFostGRy24il2JhkNARlY6Q`), word for word |
-| /how-it-works v1 | `174:2` (x 3000) | `174:473` | 14 | First-draft copy written from the brief on Asana card 1218487645120675 (no copy doc yet) |
+| /how-it-works v1 | `174:2` (x 3000) | `174:473` | 14 | First-draft copy written from the brief on Asana card 1218487645120675 (no copy doc yet). Keeps Grant's 26 comments. |
+| /how-it-works v2 | `182:2` (x 6000) | `182:466` | 13, plus change log `182:863` | `how-it-works-v2.js`, built 2026-12-02 from Grant's comments on v1 |
 
 The layout follows `pillar-page-structure` Part A2 (hero, core answer, feature blocks, worked example, mid CTA, comparison, objections, questions, learn the practice, close CTA). It's styled like homepage v5: bone and panel bands, Newsreader headings with an italic ember span, mono eyebrows, and ink buttons.
 
@@ -25,6 +26,11 @@ The How It Works build ran a few renderer changes inline that aren't back in `ba
 After the build:
 - The Month C value row on desktop pricing was switched to vertical so its label doesn't wrap.
 - Long text links and eyebrows in both mobile frames now fill and wrap.
+
+## v2 (2026-12-02)
+Built from Claude in Chrome (the extension conflict was gone), with no MCP calls. The 40 KB script went into the Figma tab through a temporary file input and `file_upload`, then ran with `new Function`. `bands.js` now carries the v1 inline changes (split worked example, hero caption, stacked modes on mobile) plus new pieces: `people` and `cards` bands, `bullets` and `opts` elements, an optional secondary link on the ink CTA, paragraphs after an element (`after`), column subtitles, eyebrows optional everywhere, and a change log beside the mobile frame. Mobile fixes (nav gap, cycle legend, FAQ review-aid label) are ported back too.
+
+Open from v2: Brandon to confirm that annual goals are the focus (Step 1 copy) and that monthly is the recommended cycle (Step 3); Gemini prompts for the two role photos; Grant's stray text node `180:2` (a copy of his request) sits on the page at x 305.
 
 ## Open
 - **Pricing:** the Doc's Month C processing line and meta description were garbled when the Doc was written (bash `$` expansion). The mockup shows the corrected line, and the Doc still needs the fix.
