@@ -1,0 +1,20 @@
+{
+  "scene": "week-board",
+  "slug": "pillar-how-it-works-week",
+  "frame": "bare",
+  "size": "2000x1200",
+  "zoom": 3.2,
+  "data": {
+    "weekIndex": 2,
+    "weekCount": 4,
+    "thisWeek": true,
+    "weekLabel": "{{range:-6:0}}",
+    "days": { "$days": { "from": -6, "count": 7 } },
+    "goals": [
+      { "pillar": "faith", "title": "Morning prayer, every day", "mode": "daily",
+        "cells": ["done", "done", "done+note", "done", "skip", "done", "today"] },
+      { "pillar": "fitness", "title": "Lift three times a week", "mode": "count", "value": 2, "target": 3 },
+      { "pillar": "family", "title": "Family dinner every Sunday, phones away", "mode": "report" }
+    ]
+  }
+}
