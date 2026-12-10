@@ -20,7 +20,7 @@ bands:[
  ['Kitty updated','Net forfeits land in the kitty. The next cycle opens.']],
  cap:'Illustrative: a monthly cycle.',
  note:'BAND 2 · ONE CYCLE|"Small group" in the headline (comment 4). The intro is about the group’s purpose, not the cycle steps below it (comment 5).'},
-{t:'split',name:'Band 3a · Step 1',h2:'1. Set individual goals',alignTop:true,body:[
+{t:'split',h3:true,intro:{h2:'Start with yearly goals',lede:'Goals are set once, usually at the start of the year or when a group forms. Each member turns theirs into commitments they’ll keep every cycle.'},name:'Band 3a · Step 1',h2:'1. Set individual goals',alignTop:true,body:[
  'Most groups set goals at the start of the year or when a new group is forming. Each member decides what they want to accomplish, then breaks it into commitments: what they’ll do every cycle to get there.',
  'Members write their commitments ahead of the meeting and present them to the group. The group leader sets the shared rules:',
  {t:'bullets',items:['How often members report','The amount at stake each cycle','How reports are scored: by percentage or pass/fail']},
@@ -28,18 +28,18 @@ bands:[
  link:'How to set goals your group can check',
  visual:{k:'ph',w:520,h:440,kind:'Persona photo · HIW-2',desc:'A member presenting commitments from a notebook at a meeting table. Gemini prompt HIW-2.'},
  note:'BAND 3a · STEP 1|"Set individual goals" (comment 6). Timing line from Grant (7), half-marathon line cut (8). Members prepare ahead and present (10); "talks them through, then they lock" and the saved-card sentence removed (11, 13); the three rules are bullets (12). Photo prompt HIW-2 (9).'},
-{t:'split',name:'Band 3b · Step 2',h2:'2. Track progress your way',bg:'panel',paras:[
+{t:'split',h3:true,intro:{h2:'Then every cycle runs the same way',lede:'Whether your group reports weekly, monthly or quarterly, each cycle has the same three steps: track progress, report back before the meeting, and close the cycle.'},name:'Band 3b · Step 2',h2:'2. Track progress your way',bg:'panel',paras:[
  'How you track is up to you, and each commitment can work differently. Tracking as you go makes the report quick to write: when the cycle ends, the record your group will read is already there.'],
  el:{t:'modes',items:[['Daily marks','Mark each day done, missed or skipped. Add a note or a photo as proof.'],['Running count','Log toward a weekly target, like three lifts a week.'],['Report only','Keep your own records and report the result at the close.']]},
  visual:{k:'img',key:'week',w:560},cap:'Illustrative: sample data in the Accountability Guild app.',
  note:'BAND 3b · STEP 2|Real week-board render, one commitment per tracking style, using the page’s own examples (comment 14). Spec: product-views/examples/pillar-how-it-works-week.json.'},
-{t:'split',name:'Band 3c · Step 3',h2:'3. Report back before each group meeting',alignTop:true,paras:[
+{t:'split',h3:true,name:'Band 3c · Step 3',h2:'3. Report back before each group meeting',alignTop:true,paras:[
  'The group leader picks a cycle that matches how often the group meets. When it ends, each member has a short window, two days by default, to report on every commitment in their own words. Submitted reports are shown to the whole group.'],
  el:{t:'opts',items:[['Weekly','Short training blocks or sprints.'],['Every 2 weeks','Groups that meet twice a month.'],['Every 4 weeks','A steady rhythm that ignores month lengths.'],['Monthly','One report before each monthly meeting. Where most groups start.',true],['Quarterly','Long projects with fewer check-ins.']]},
  after:['Set the report to close a day or two before you meet, so the meeting starts from what everyone reported.'],
  visual:{k:'img',key:'report',w:520},cap:'Illustrative: sample data in the Accountability Guild app.',
  note:'BAND 3c · STEP 3|"Before each group meeting" in the headline (comment 15). Real report-close render with the same five commitments and $25 stake as the worked example (comment 16). Spec: product-views/examples/pillar-how-it-works-report.json.'},
-{t:'split',name:'Band 3d · Step 4',h2:'4. Review the reports and close the cycle',bg:'panel',alignTop:true,body:[
+{t:'split',h3:true,name:'Band 3d · Step 4',h2:'4. Review the reports and close the cycle',bg:'panel',alignTop:true,body:[
  'Your group exists so each member does what they said they would, and the reports show the progress everyone made. As the leader, you read them before the meeting, and the cycle closes on its own.',
  'The amount at stake backs it up. Agreed before the first cycle, it makes the expectation plain: do what you said, or pay for the part you didn’t.',
  {t:'bullets',items:['The amount at stake is split evenly across your commitments.','A partial result costs a partial share: half done on a $5 commitment costs $2.50.','No report costs the full amount.','Charges run on the saved card when the cycle closes.']},
@@ -54,6 +54,15 @@ bands:[
  {tag:'Monthly report',t:'Four kept, one missed',setup:'Each commitment costs only the share that was missed.',lines:[['Lift three times a week','Kept','$0'],['Read 20 pages, five days a week','Kept','$0'],['Family dinner every Sunday','Kept','$0'],['Morning prayer, every day','Kept','$0'],['Two hours of deep work, four days','Missed','$5']],rows:[['Charged at the close','$5.00']],totalC:'emberT'}],
  note:'BAND 4 · WORKED EXAMPLE|$25 stake, $5 forfeit (comment 19 and its reply), with the copy and panel updated to match; it matches the Step 3 report render. Caption sits under the panel (20). The /pricing worked example still uses $25 forfeits; the link text no longer names an amount.'},
 {t:'ink',h:'Run your next cycle here.',cta:'Start a group',link:'See pricing',note:'BAND 5 · MID-PAGE CTA|Unchanged.'},
+{t:'people',name:'Band 7 · Roles',h2:'A leader who keeps it running, members who follow through',bg:'panel',
+ lede:'Whether you’re bringing an existing group or forming a new one, every group has one leader and its members.',people:[
+ {t:'The group leader',kind:'Persona photo · HIW-3',photo:'The leader at the head of a table, notebook open, talking with a small group. Gemini prompt HIW-3.',paras:[
+  'The leader sets up the group, invites members and agrees the rules with them: how often you report, the amount at stake and how reports are scored. Each cycle they read the reports, handle anything held at the close, and can move one period’s dates for a holiday.',
+  'They also look after the kitty. Only the leader can pay it out, and the group sees the amount and reason for every withdrawal. Leading usually falls to whoever already runs the meetings: a coach, a small-group leader, the friend who sends the calendar invite.']},
+ {t:'Members',kind:'Persona photo · HIW-4',photo:'A member at the kitchen table submitting their report on a phone; the real mobile report render goes on the blank screen. Gemini prompt HIW-4.',paras:[
+  'Members write their own commitments, present them to the group and report back each cycle. How they track along the way is up to them.',
+  'The group is why it works: the people you see every month read your report. A saved card covers misses, and any member can request a refund from Billing if a charge was a mistake.']}],
+ note:'BAND 7 · ROLES|Headline carries the value of each role (comment 22). Photos HIW-3 and HIW-4.'},
 {t:'cols',name:'Band 6 · What repeats',h2:'You set up your group once. Every cycle follows the same steps.',
  lede:'Bring a group you already meet with, or start a new one with a few friends.',cols:[
  ['You, once (or once a year)',['Invite your members','Choose the cycle, the amount at stake and the scoring','Each member writes and presents their commitments','Everyone saves a card']],
@@ -61,16 +70,7 @@ bands:[
  ['Before your next meeting',['An email when the report window opens','A reminder 12 hours before reports are due, to anyone who hasn’t reported','A follow-up 3 days after the deadline if a report was missed'],false,'So the group arrives with every report in.']],
  foot:'Each cycle the group leader reads the reports, reviews anything held at the close, and can move one period’s dates for a holiday.',
  note:'BAND 6 · WHAT REPEATS|"The app" removed from the headline (comment 21); the page now never says "the app" in body copy.'},
-{t:'people',name:'Band 7 · Roles',h2:'A leader who keeps it running, members who follow through',bg:'panel',
- lede:'Whether you’re bringing an existing group or forming a new one, every group has one leader and its members.',people:[
- {t:'The group leader',kind:'Persona photo · HIW-3',photo:'The leader at the head of a table, notebook open, talking with a small group. Gemini prompt HIW-3.',paras:[
-  'The leader sets up the group, invites members and agrees the rules with them: how often you report, the amount at stake and how reports are scored. Each cycle they read the reports, handle anything held at the close, and can move one period’s dates for a holiday.',
-  'They also look after the kitty. Only the leader can pay it out, and the group sees the amount and reason for every withdrawal. Leading usually falls to whoever already runs the meetings: a coach, a small-group leader, the friend who sends the calendar invite.']},
- {t:'Members',kind:'Persona photo · HIW-4',photo:'A member at home writing their report in a notebook beside a phone. Gemini prompt HIW-4.',paras:[
-  'Members write their own commitments, present them to the group and report back each cycle. How they track along the way is up to them.',
-  'The group is why it works: the people you see every month read your report. A saved card covers misses, and any member can request a refund from Billing if a charge was a mistake.']}],
- note:'BAND 7 · ROLES|Headline carries the value of each role (comment 22). Photos HIW-3 and HIW-4.'},
-{t:'cards',name:'Band 8 · Fairness',h2:'Why there’s money at stake, and how it stays fair',
+{t:'cards',swipe:true,name:'Band 8 · Fairness',h2:'Why there’s money at stake, and how it stays fair',
  lede:'A set amount at stake gives every commitment weight: a miss costs something real, not just an awkward moment at the meeting. These rules keep it fair.',items:[
  ['You pay only for what you missed.','A partial result costs a partial share, never more than your amount at stake.'],
  ['Your report stays in your words.','Nobody can edit a report after you submit it, including the group leader.'],

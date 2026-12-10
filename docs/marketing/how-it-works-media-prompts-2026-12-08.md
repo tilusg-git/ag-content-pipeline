@@ -1,6 +1,6 @@
 # /how-it-works v3: media prompts (2026-12-08)
 
-These are the image prompts for the How It Works hi-fi draft (Figma frame on page "Core Product Pillars · v1", x 9000), written from Grant's comments on v2. There are four persona photos for Gemini and two product screens. The product screens are already rendered and placed in v3. Their prompts are here so either one can be re-run.
+These are the image prompts for the How It Works hi-fi draft (Figma frame on page "Core Product Pillars · v1", x 9000), written from Grant's comments on v2. There are four persona photos for Gemini and two product screens. All six are placed in v3 (photos on 2026-12-10, logged in `docs/brand/assets/site-imagery/manifest.md`). Their prompts are here so either one can be re-run.
 
 Imagery rules: brand standards §16 (`docs/brand/website-imagery-guidelines.md`). Log every photo you pick in `docs/brand/assets/site-imagery/manifest.md`.
 
@@ -28,8 +28,10 @@ Generate 3 or 4 variations of each, then save the ones you pick in Drive "Websit
 **HIW-3 · Roles: the group leader**
 > A person standing at the end of a long table in a living room, leaning forward with both hands on an open notebook, talking to a small seated group. Seen from behind and slightly to the side, cropped at the shoulders. The seated group appears as shoulders and hands in the soft foreground and background. Evening, warm practical light. 16:10, wide framing with room on the right.
 
-**HIW-4 · Roles: a member writing their report**
-> Close-up of hands at a kitchen table writing a short entry in a notebook. A phone lies face down beside the notebook, next to a mug and a small stack of papers. Early morning window light from the left. The handwriting is slightly out of focus so no words are readable. Overhead, slightly angled. 16:10.
+**HIW-4 · Roles: a member submitting their report in the app** (revised 2026-12-10: members file their report in the app; placed 2026-12-10 as a composite, see the site-imagery manifest)
+> Over-the-shoulder view of a person sitting at a kitchen table in the morning, holding a smartphone in one hand at a comfortable reading angle and tapping the screen with the thumb of the other hand. The phone screen faces the camera squarely and is filled with a plain, evenly lit white screen with no text, icons or interface. A mug and an open paper planner sit on the table beside them. Cropped at the shoulder, no face in frame. Early morning window light from the left. 16:10, phone slightly right of center and large enough to read clearly.
+
+Use the shared style line, but leave out "app screens" for this one. Gemini can't draw our real interface, so ask for a blank screen. We then place the real mobile report render (`product-views`, `layout: "mobile"`, the Ready to file panel) on the screen in Figma, with the "Illustrative" caption. If Gemini still puts UI on the screen, regenerate it or add "the screen is completely blank white" to the prompt.
 
 ## Product screens: prompts for Claude
 

@@ -1,0 +1,31 @@
+{
+  "scene": "report-page",
+  "layout": "mobile",
+  "frame": "bare",
+  "data": {
+    "cycleTitle": "Cycle 4",
+    "dates": "{{d:-27}} – {{d:0}}",
+    "stake": "$25",
+    "kept": 4,
+    "forfeit": "$5",
+    "noReport": 0,
+    "ready": true,
+    "subject": "Four of five this month.",
+    "goals": [
+      { "pillar": "fitness", "title": "Lift three times a week", "cadence": "Weekly", "tracking": "count", "target": 3, "pct": 100,
+        "note": "Three every week. The early session stuck." },
+      { "pillar": "personal", "title": "Read 20 pages, five days a week", "cadence": "Weekly", "tracking": "count", "target": 5, "pct": 100,
+        "note": "Finished two books." },
+      { "pillar": "family", "title": "Family dinner every Sunday, phones away", "cadence": "Weekly", "tracking": "percentage", "pct": 100,
+        "note": "Four Sundays, phones in the basket." },
+      { "pillar": "faith", "title": "Morning prayer, every day", "cadence": "Daily", "tracking": "daily", "pct": 100,
+        "note": "Before coffee, every day." },
+      { "pillar": "professional", "title": "Two hours of deep work, four days a week", "cadence": "Weekly", "tracking": "count", "target": 4, "pct": 0,
+        "note": "Client deadlines ate the mornings. Blocking them on the calendar next cycle." }
+    ],
+    "reflection": "Four of five. Deep work needs protected time next cycle."
+  },
+  "slides": [
+    { "slug": "pillar-how-it-works-phone", "crop": { "anchor": "#pv-reflection", "offset": -24, "height": 845 } }
+  ]
+}
