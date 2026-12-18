@@ -1,0 +1,49 @@
+# Inbox replies 2026-12-18: CLAUDE.md status lines to apply
+
+The inbox-replies routine (2026-12-18 PM run) found two status changes for `CLAUDE.md`, but
+`CLAUDE.md` has uncommitted edits from another session (the 2026-12-15 "Sent to Brandon" line
+on /how-it-works), so the routine did not edit it. Commit or discard that edit, then apply these.
+
+## 1. /how-it-works is live (Brandon's email, 2026-12-16)
+
+Thread "/how-it-works draft: please check the product claims", reply from claude@projectstart.co
+(Brandon cc'd), 2026-12-16.
+
+- The new /how-it-works page is live at https://accountabilityguild.com/how-it-works.
+- Brandon confirmed both held claims, "Set it up in five minutes" and "No monthly fee". Both are
+  in the closing line.
+- Project Start asks Grant to review the live page on desktop and mobile against the hand-off:
+  layout, spacing, typography, images, product examples, buttons, and the fairness-card swipe on
+  mobile. Fixes go back with screenshots.
+
+Proposed replacement for the end of the Core Product Pillar paragraph ("Next: his answer on those
+two, then QA of the build."):
+
+> **Live 2026-12-16** (Project Start's email): Brandon confirmed both held claims, and the close CTA
+> sub line ships with them. Next: Grant's desktop/mobile QA of the live page against
+> `content/pillars/how-it-works.md` (layout, spacing, type, images, product examples, buttons,
+> fairness-card swipe on mobile), fixes back with screenshots.
+
+Also stale: `content/pillars/how-it-works.md` and the v3 page data still say the close CTA sub line
+ships without the two claims. Regenerate the hand-off with the confirmed line ("Set it up in five
+minutes. No monthly fee; $1 plus card processing only when a forfeit is collected.") if the archive
+copy should match production.
+
+## 2. Site footer hand-off sent (Grant's email, 2026-12-10)
+
+Thread "Site footer: one shared footer with links to the guides", to Brandon, 2026-12-10. Spec:
+`specs/footer-navigation-handoff-2026-12-08.md` (commit 185ca81). No reply as of 2026-12-18; the
+routine drafted a nudge in that thread.
+
+Proposed line (Content Pipeline or homepage section):
+
+> **Site footer (2026-12-10):** most public pages had no footer, so a shared three-column footer
+> (Product, Guides, More) for every signed-out page and the 404 went to Project Start as
+> `specs/footer-navigation-handoff-2026-12-08.md`. It replaces the single-row homepage footer and
+> swaps the tagline for the approved hero sub line. Waiting on Brandon's approval and a staging link.
+
+## 3. Church outreach (Brandon's email, 2026-12-02): already handled, one open item
+
+Recorded already: PM log decision line 2026-12-02 and the plan doc §7 edit (uncommitted, in
+`docs/marketing/church-leader-contact-research-plan-2026-11-30.md`). Still open: Brandon asked for
+the replies and a readout after pilot week two (about 2026-12-13). No readout has been sent.
