@@ -47,3 +47,30 @@ Proposed line (Content Pipeline or homepage section):
 Recorded already: PM log decision line 2026-12-02 and the plan doc §7 edit (uncommitted, in
 `docs/marketing/church-leader-contact-research-plan-2026-11-30.md`). Still open: Brandon asked for
 the replies and a readout after pilot week two (about 2026-12-13). No readout has been sent.
+
+## 4. /goal-setting is live (Project Start's email, 2026-12-03; added 2026-12-22)
+
+Found late: Grant had moved this thread to Trash, and the routine's searches skip Trash.
+Thread "/goal-setting on staging: still showing the old article".
+
+- 2026-12-02: Project Start redeployed staging with the QA fixes. Grant rechecked it the same day and
+  cleared it for publishing.
+- 2026-12-03: live at https://accountabilityguild.com/goal-setting. Article schema `dateModified` is
+  December 3, 2026. Project Start reports that its live desktop and mobile checks passed (signup
+  button, mobile menu, link underlines, sample report label).
+
+Proposed replacement for the end of the P4 v2.4 "Sent to Brandon" bullet ("Next: recheck staging once
+they send the redeployed link."):
+
+> Fixes redeployed 2026-12-02; Grant rechecked and cleared it the same day. **Live 2026-12-03** at
+> https://accountabilityguild.com/goal-setting (Project Start's email; `dateModified` 2026-12-03).
+
+## 5. Blog hero layout fix is deployed (Project Start's email, 2026-12-02; added 2026-12-22)
+
+Also in Trash. Thread "Blog hero images: add a heroImage slot + first 3 articles". Project Start
+reports the two-column desktop header is live on all three articles, checked at desktop, tablet and
+phone widths, and asked Grant to take a look. No reply from Grant is in the thread.
+
+Proposed addition after "Fix sent to Project Start 2026-12-01 (...)" in the hero images paragraph:
+
+> **Deployed 2026-12-02** (Project Start's email), on all three live articles.
