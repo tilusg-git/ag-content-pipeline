@@ -74,3 +74,23 @@ phone widths, and asked Grant to take a look. No reply from Grant is in the thre
 Proposed addition after "Fix sent to Project Start 2026-12-01 (...)" in the hero images paragraph:
 
 > **Deployed 2026-12-02** (Project Start's email), on all three live articles.
+
+## 6. The site footer is approved and merged (www PRs #20 and #21, 2026-12-14; added 2026-12-28)
+
+This replaces section 2: Grant isn't waiting on Brandon any more. The email thread is in Gmail Spam
+and the routine can't read it, so this comes from GitHub.
+
+- https://github.com/accountabilityguild/www/pull/20 (merged 2026-12-14): one shared footer on every
+  public page and the public 404. Its description says Brandon approved the 2026-12-08 hand-off on
+  2026-12-14, with review corrections: Privacy, Terms and the login links don't have to be in the
+  sitemap, and link labels may wrap on phones.
+- https://github.com/accountabilityguild/www/pull/21 (merged 2026-12-14): adds the footer to 404 pages
+  for multi-segment paths, after a check of production found it missing there.
+- Not confirmed: the routine couldn't load the live pages (HTTP 403), and Grant's own check at phone,
+  tablet and desktop widths isn't recorded.
+
+Use this line instead of the one proposed in section 2:
+
+> **Site footer (2026-12-14):** shared three-column footer on every public page and the 404, built from
+> `specs/footer-navigation-handoff-2026-12-08.md`. Approved by Brandon and merged 2026-12-14 (www PRs
+> #20 and #21). Grant's check at phone, tablet and desktop widths is still open.
