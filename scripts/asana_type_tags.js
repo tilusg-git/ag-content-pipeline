@@ -39,7 +39,7 @@ const BY_PREFIX = [
   [/^\[blog( rewrite)?\]/i, 'Blog Post'],
   [/^\[launch\]/i, 'Launch Listing'],
   [/^\[site fix\]/i, 'Site Fix'],
-  [/^\[(quote|product|product idea|field notes|study|long-form|one-liner)\]/i, 'Social Post'],
+  [/^\[(quote|product|product idea|field notes|study|long-form|one-liner|video)\]/i, 'Social Post'],
 ];
 
 if (!fs.existsSync(TOKEN_PATH)) {

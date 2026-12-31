@@ -42,7 +42,7 @@ Every card on the board carries one Asana tag for its kind of work, so the types
 
 | Tag | `TYPE:` value | Title prefixes |
 |---|---|---|
-| Social Post | `social` | Quote, Product, Product idea, Field notes, Study, Long-form, One-liner |
+| Social Post | `social` | Quote, Product, Product idea, Field notes, Study, Long-form, One-liner, Video |
 | Blog Post | `blog` | Blog, Blog rewrite |
 | Web Page | `topical-pillar`, `product-pillar` | Topical Pillar, Product Pillar |
 | Launch Listing | `launch-listing` | Launch |
