@@ -158,7 +158,7 @@ Claude drafts, Grant reviews and sends. Claude never sends. (The Gmail connector
 | Send day | Grant | For each approved row: copy subject and body into personal Gmail (signature with address and opt-out already set), send, fill in the sent date, status "sent". |
 | Ongoing | Grant | Log replies in column 17. Any opt-out → status "do not contact" and a row in the Do not contact tab, the same day. |
 | Day 7 after each send | Claude → Grant | Draft one follow-up for rows with no reply; same review and send steps. No third email. |
-| End of week 2 | Claude | Pilot readout from the sheet (§5 step 5 measures). |
+| End of week 2 | Claude → Grant → Brandon | Pilot readout from the sheet (§5 step 5 measures). Grant sends Brandon the readout plus the replies received (Brandon asked 2026-12-02). The pilot started 2026-11-30, so week 2 ends about 2026-12-13. |
 
 At 5–10 a day the pilot stays well under the ~20–30 a day point where §6 says to move off personal Gmail.
 
@@ -194,4 +194,4 @@ Still open:
 1. Denomination focus, or all Christian churches? (Brandon's group context may suggest a starting tradition.)
 2. Budget for the Places API (small; it has a monthly free credit) and an email verification service (roughly a cent per address)?
 3. Who reviews batches: Grant, Brandon, or both?
-4. Does Brandon want to know about, or be named in, the emails (for example "our founder built it for his own group")?
+4. ~~Does Brandon want to know about, or be named in, the emails?~~ Answered 2026-12-02 (Brandon's reply to Grant's 2026-12-01 pilot update): Grant may name him as "Brandon" in future emails, and the templates' product and pricing description matches the site. Whether to change the approved templates (which say "my brother and I built an app" without naming him) is Grant's call; sent and already-drafted rows stay as they are unless Grant says otherwise.

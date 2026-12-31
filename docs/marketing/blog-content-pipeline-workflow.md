@@ -37,6 +37,19 @@ When Brandon/Grant marks a row ✅ in the current keyword target sheet (e.g. `do
 
 Non-keyword-sourced blog ideas (article refreshes) use the older `▶ TEMPLATE · Field notes article` template instead and enter the same pipeline from Drafting onward. Pillar pages (`TYPE: topical-pillar` / `TYPE: product-pillar`) use the same template but follow `docs/marketing/pillar-page-playbook.md` §7 and `pillar-page-brief-template.md`, not this doc's brief rules. **URL rule (2026-09-30):** every blog article lives at `/blog/<slug>`; only pillars live at the top level.
 
+### Type tags (2026-12-30)
+Every card on the board carries one Asana tag for its kind of work, so the types are easy to tell apart and filter:
+
+| Tag | `TYPE:` value | Title prefixes |
+|---|---|---|
+| Social Post | `social` | Quote, Product, Product idea, Field notes, Study, Long-form, One-liner |
+| Blog Post | `blog` | Blog, Blog rewrite |
+| Web Page | `topical-pillar`, `product-pillar` | Topical Pillar, Product Pillar |
+| Launch Listing | `launch-listing` | Launch |
+| Site Fix | `site-fix` | Site fix |
+
+The Asana connector can't apply tags, so `node scripts/asana_type_tags.js --apply` does it (without `--apply` it only reports). Run it after creating cards. `ag-content-drafting` and `ag-blog-publish-*` run it too. It skips cards that already have a type tag, so tags changed by hand stay. The `TYPE:` line still drives the routines; the tag is for people. The script needs an Asana token in `secrets/asana-token.txt` (gitignored).
+
 ### 1. Drafting — brief phase
 Trigger: Grant drags a card from Backlog to Drafting (idea approval).
 
