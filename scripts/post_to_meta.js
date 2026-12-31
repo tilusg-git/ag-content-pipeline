@@ -22,7 +22,10 @@
  *   --caption        required (unless --test): full post caption, hashtags included
  *   --channels       default "facebook,instagram"
  *   --first-comment  optional: posted as the first comment on each published
- *                    post (where long-form posts keep their link)
+ *                    post (where long-form posts keep their link). If a comment
+ *                    fails, the post stays up, the other channel still runs, the
+ *                    exit code is still 0, and a "FIRST COMMENT FAILED" line says
+ *                    what to add by hand.
  *   --test           GET the Page name to confirm the token works; no posting
  */
 const fs = require('fs');
@@ -75,12 +78,24 @@ async function testAuth() {
   console.log(`OK — Instagram: @${ig.username} (${ig.followers_count ?? '?'} followers)`);
 }
 
+// The post is already live by the time its comment is added, so a comment
+// failure must not throw: that would skip the next channel and make the card
+// look unpublished (and get posted twice).
+async function addFirstComment(channel, postId, message) {
+  try {
+    await graphPost(`${postId}/comments`, { message });
+  } catch (e) {
+    console.log(`FIRST COMMENT FAILED on ${channel} (the post itself is live, do not repost): ${e.message}`);
+    console.log(`  Say this on the Asana card. Add by hand on ${channel}: ${message}`);
+  }
+}
+
 async function postFacebook(imageUrl, caption, firstComment) {
   const created = imageUrl
     ? await graphPost(`${creds.facebook_page_id}/photos`, { url: imageUrl, caption })
     : await graphPost(`${creds.facebook_page_id}/feed`, { message: caption });
   const postId = created.post_id || created.id;
-  if (firstComment) await graphPost(`${postId}/comments`, { message: firstComment });
+  if (firstComment) await addFirstComment('Facebook', postId, firstComment);
   const info = await graphGet(postId, 'permalink_url');
   return info.permalink_url;
 }
@@ -88,7 +103,7 @@ async function postFacebook(imageUrl, caption, firstComment) {
 async function postInstagram(imageUrl, caption, firstComment) {
   const container = await graphPost(`${creds.instagram_business_account_id}/media`, { image_url: imageUrl, caption });
   const published = await graphPost(`${creds.instagram_business_account_id}/media_publish`, { creation_id: container.id });
-  if (firstComment) await graphPost(`${published.id}/comments`, { message: firstComment });
+  if (firstComment) await addFirstComment('Instagram', published.id, firstComment);
   const info = await graphGet(published.id, 'permalink');
   return info.permalink;
 }
